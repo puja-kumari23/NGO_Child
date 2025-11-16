@@ -1,0 +1,15 @@
+@import "tailwindcss";
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+/* Slick carousel fix for full height images */
+.slick-slide > div {
+  height: 100vh;
+}
+
+.slick-list,
+.slick-track {
+  height: 100%;
+}
