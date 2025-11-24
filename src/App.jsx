@@ -3,6 +3,7 @@ import {
   BrowserRouter as Router,
   Routes,
   Route,
+  Navigate,
   useLocation,
 } from "react-router-dom";
 
@@ -20,23 +21,16 @@ import Signup from "./pages/Signup";
 import Dashboard from "./pages/Dashboard";
 import DonationSuccess from "./pages/DonationSuccess";
 
-// 🔥 Auto scroll to top on route change
+import ProtectedRoute from "./components/ProtectedRoute";
+
+// 🔥 Auto scroll on route change
 function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => window.scrollTo(0, 0), [pathname]);
   return null;
 }
 
-// 🔒 Protected route for Dashboard
-function ProtectedRoute({ children }) {
-  const user = localStorage.getItem("user");
-  if (!user) {
-    return <Signin />;
-  }
-  return children;
-}
-
-function App() {
+export default function App() {
   return (
     <Router>
       <ScrollToTop />
@@ -44,22 +38,64 @@ function App() {
       <div className="flex flex-col min-h-screen bg-gray-50 text-gray-900">
         <Navbar />
 
-        <main className="flex-grow">
+        <main className="grow">
           <Routes>
             {/* PUBLIC ROUTES */}
             <Route path="/" element={<Home />} />
-            <Route path="/campaigns" element={<Campaigns />} />
-            <Route path="/campaign/:id" element={<CampaignDetails />} />
-            <Route path="/add-campaign" element={<AddCampaign />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/contact" element={<Contact />} />
             <Route path="/signin" element={<Signin />} />
             <Route path="/signup" element={<Signup />} />
 
-            {/* PAYMENT SUCCESS ROUTE */}
+            {/* PROTECTED (ANY LOGGED-IN USER) */}
+            <Route
+              path="/campaigns"
+              element={
+                <ProtectedRoute>
+                  <Campaigns />
+                </ProtectedRoute>
+              }
+            />
+
+            <Route
+              path="/campaign/:id"
+              element={
+                <ProtectedRoute>
+                  <CampaignDetails />
+                </ProtectedRoute>
+              }
+            />
+
+            <Route
+              path="/about"
+              element={
+                <ProtectedRoute>
+                  <About />
+                </ProtectedRoute>
+              }
+            />
+
+            <Route
+              path="/contact"
+              element={
+                <ProtectedRoute>
+                  <Contact />
+                </ProtectedRoute>
+              }
+            />
+
+            {/* ADMIN-ONLY ROUTE */}
+            <Route
+              path="/add-campaign"
+              element={
+                <ProtectedRoute requiredRole="admin">
+                  <AddCampaign />
+                </ProtectedRoute>
+              }
+            />
+
+            {/* PAYMENT SUCCESS (public or protected — optional) */}
             <Route path="/donation-success" element={<DonationSuccess />} />
 
-            {/* PROTECTED ROUTE */}
+            {/* USER DASHBOARD (logged-in only) */}
             <Route
               path="/dashboard"
               element={
@@ -68,6 +104,9 @@ function App() {
                 </ProtectedRoute>
               }
             />
+
+            {/* CATCH-ALL → Redirect to Home */}
+            <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>
 
@@ -76,5 +115,3 @@ function App() {
     </Router>
   );
 }
-
-export default App;

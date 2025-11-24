@@ -5,7 +5,7 @@ import "slick-carousel/slick/slick-theme.css";
 import { LazyLoadImage } from "react-lazy-load-image-component";
 import "react-lazy-load-image-component/src/effects/blur.css";
 
-const ImageSlider = () => {
+const ImageSlider = ({ handleDonate }) => {
   const slides = [
     {
       img: "/images/atul-pandey-0f3bZHXZSz8-unsplash.jpg",
@@ -36,7 +36,7 @@ const ImageSlider = () => {
     slidesToScroll: 1,
     arrows: false,
     pauseOnHover: false,
-    fade: true, // Smooth fading transition
+    fade: true,
   };
 
   return (
@@ -44,18 +44,16 @@ const ImageSlider = () => {
       <Slider {...settings}>
         {slides.map((slide, index) => (
           <div key={index} className="relative">
-            {/* ✅ Lazy load image */}
-          <LazyLoadImage
+            <LazyLoadImage
   src={slide.img}
   alt={slide.title}
   effect="blur"
-  className="w-full h-screen object-cover object-center"
+  className="fullscreen-image"
 />
 
-            {/* ✅ Overlay gradient */}
+
             <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/80"></div>
 
-            {/* ✅ Text content */}
             <div className="absolute inset-0 flex flex-col justify-center items-center text-center px-6 md:px-20">
               <h2 className="text-4xl md:text-6xl font-extrabold text-white drop-shadow-2xl mb-6">
                 {slide.title}
@@ -63,7 +61,12 @@ const ImageSlider = () => {
               <p className="text-lg md:text-2xl text-gray-200 font-medium max-w-3xl leading-relaxed">
                 {slide.caption}
               </p>
-              <button className="mt-10 bg-yellow-500 hover:bg-yellow-600 text-black font-semibold py-3 px-10 rounded-full text-lg shadow-xl transition-transform transform hover:scale-105">
+
+              {/* FIX: call handleDonate here */}
+              <button
+                onClick={handleDonate}
+                className="mt-10 bg-yellow-500 hover:bg-yellow-600 text-black font-semibold py-3 px-10 rounded-full text-lg shadow-xl transition-transform transform hover:scale-105"
+              >
                 Donate Now
               </button>
             </div>

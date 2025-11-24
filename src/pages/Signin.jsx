@@ -15,6 +15,7 @@ const Signin = () => {
   const navigate = useNavigate();
 
   // ------------------ EMAIL SIGNIN ------------------
+  // ------------------ EMAIL SIGNIN ------------------
   const handleSignin = async (e) => {
     e.preventDefault();
     try {
@@ -24,6 +25,7 @@ const Signin = () => {
       const docSnap = await getDoc(doc(db, "users", userCred.user.uid));
       const role = docSnap.exists() ? docSnap.data().role : "user";
 
+      // Correct navigation
       if (role === "admin") navigate("/add-campaign");
       else navigate("/campaigns");
     } catch (err) {
@@ -44,6 +46,7 @@ const Signin = () => {
 
       const role = userSnap.exists() ? userSnap.data().role : "user";
 
+      // Correct navigation
       if (role === "admin") navigate("/add-campaign");
       else navigate("/campaigns");
     } catch (err) {
@@ -118,7 +121,7 @@ const Signin = () => {
           className="mt-6 flex items-center justify-center gap-3 border py-3 rounded-lg hover:bg-gray-50 transition"
         >
           <img
-            src="/images/google-logo.png"
+            src="../../public/images/google.png"
             className="w-6"
             alt="Google Logo"
           />

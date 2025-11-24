@@ -1,15 +1,31 @@
 @import "tailwindcss";
+
+/* Ensure full height for the entire page */
 html, body, #root {
   height: 100%;
   margin: 0;
   padding: 0;
 }
-/* Slick carousel fix for full height images */
+
+/* Force Slick Slider to truly cover full screen */
+.slick-slider,
+.slick-list,
+.slick-track,
+.slick-slide,
 .slick-slide > div {
-  height: 100vh;
+  height: 100vh !important;
 }
 
-.slick-list,
-.slick-track {
-  height: 100%;
+/* Remove any overflow cropping */
+.slick-list {
+  overflow: hidden !important;
+}
+
+/* Smooth full-screen consistent layout */
+.slick-slide img,
+.lazy-load-image-background img {
+  width: 100%;
+  height: 100vh;
+  object-fit: cover !important;
+  object-position: center !important;
 }

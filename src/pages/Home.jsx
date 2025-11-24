@@ -1,11 +1,27 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
 import ImageSlider from "../components/ImageSlider";
 
 const Home = () => {
+  const navigate = useNavigate();
+
+  // 🔥 Donate button logic
+  const handleDonate = () => {
+    const user = localStorage.getItem("user");
+
+    if (!user) {
+      navigate("/signin"); // force login
+      return;
+    }
+
+    // If logged in → go to campaigns or payment
+    navigate("/campaigns");
+  };
+
   return (
     <div className="bg-gray-50 text-gray-800">
       {/* Hero Slider Section */}
-      <ImageSlider />
+      <ImageSlider handleDonate={handleDonate} />
 
       {/* Welcome Section */}
       <section className="text-center py-16 px-6 md:px-20 bg-white shadow-inner">
@@ -17,7 +33,10 @@ const Home = () => {
           mission to support education, nutrition, and empowerment for
           underprivileged communities — one smile at a time.
         </p>
-        <button className="mt-10 bg-yellow-500 hover:bg-yellow-600 text-black font-semibold py-3 px-10 rounded-full text-lg shadow-lg transition-transform transform hover:scale-105">
+        <button
+          onClick={handleDonate}
+          className="mt-10 bg-yellow-500 hover:bg-yellow-600 text-black font-semibold py-3 px-10 rounded-full text-lg shadow-lg transition-transform transform hover:scale-105"
+        >
           Explore Campaigns
         </button>
       </section>
@@ -30,7 +49,7 @@ const Home = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 max-w-6xl mx-auto px-6">
           <div className="bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all">
             <img
-              src="/images/education-icon.png"
+              src="/images/online-student.gif"
               alt="Education"
               className="w-20 mx-auto mb-6"
             />
@@ -42,9 +61,10 @@ const Home = () => {
               brighter future.
             </p>
           </div>
+
           <div className="bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all">
             <img
-              src="/images/food-icon.png"
+              src="/images/charity.gif"
               alt="Nutrition"
               className="w-20 mx-auto mb-6"
             />
@@ -56,9 +76,10 @@ const Home = () => {
               families in need.
             </p>
           </div>
+
           <div className="bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all">
             <img
-              src="/images/community-icon.png"
+              src="/images/motivation.gif"
               alt="Empowerment"
               className="w-20 mx-auto mb-6"
             />
@@ -82,7 +103,10 @@ const Home = () => {
           Your small contribution can make a big difference. Join our community
           of changemakers who believe in hope and humanity.
         </p>
-        <button className="bg-yellow-500 hover:bg-yellow-600 text-black font-semibold py-3 px-10 rounded-full text-lg shadow-lg transition-transform transform hover:scale-105">
+        <button
+          onClick={handleDonate}
+          className="bg-yellow-500 hover:bg-yellow-600 text-black font-semibold py-3 px-10 rounded-full text-lg shadow-lg transition-transform transform hover:scale-105"
+        >
           Donate Now
         </button>
       </section>

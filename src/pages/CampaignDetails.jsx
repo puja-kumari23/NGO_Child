@@ -17,14 +17,52 @@ const CampaignDetails = () => {
     fetchCampaign();
   }, [id]);
 
-  const handleDonate = async () => {
-    const docRef = doc(db, "campaigns", id);
-    const newAmount = Number(campaign.raised) + Number(amount);
-    await updateDoc(docRef, { raised: newAmount });
-    alert("Thank you for your donation! ❤️");
-    setCampaign({ ...campaign, raised: newAmount });
-    setAmount("");
+const handleDonate = () => {
+  if (!amount || amount <= 0) {
+    alert("Enter a valid amount");
+    return;
+  }
+
+  const options = {
+    key: "rzp_test_Rfj51WV77IaZzl",
+    amount: amount * 100,
+    currency: "INR",
+    name: "SmileBridge",
+    description: "Donation",
+
+    handler: async function (response) {
+      console.log("Payment Success", response);
+
+      const docRef = doc(db, "campaigns", id);
+      const newAmount = Number(campaign.raised) + Number(amount);
+
+      await updateDoc(docRef, { raised: newAmount });
+
+      setCampaign({ ...campaign, raised: newAmount });
+      setAmount("");
+
+      alert("Payment Successful!");
+    },
+
+    prefill: {
+      name: "Test User",
+      email: "test@example.com",
+      contact: "9999999999",
+    },
+
+    theme: { color: "#3399cc" },
   };
+
+  const rzp = new window.Razorpay(options);
+
+  rzp.on("payment.failed", function (response) {
+    console.error("Payment Failed", response);
+    alert("Payment Failed");
+  });
+
+  rzp.open();
+};
+
 
   if (!campaign) return <p>Loading...</p>;
 
@@ -35,11 +73,14 @@ const CampaignDetails = () => {
         alt={campaign.title}
         className="rounded-xl mb-4 w-full h-64 object-cover"
       />
+
       <h1 className="text-3xl font-bold">{campaign.title}</h1>
       <p className="my-3">{campaign.description}</p>
-      <p>
+
+      <p className="text-xl font-semibold">
         Raised: ₹{campaign.raised} / ₹{campaign.goal}
       </p>
+
       <input
         type="number"
         value={amount}
@@ -47,6 +88,7 @@ const CampaignDetails = () => {
         placeholder="Enter amount"
         className="border rounded-lg p-2 mt-3 w-full"
       />
+
       <button
         onClick={handleDonate}
         className="bg-blue-600 text-white py-2 px-6 mt-3 rounded-lg w-full"
